@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classifica CS2 italiana</title>
+<meta name="description" content="Classifica non ufficiale delle squadre e dei giocatori italiani di Counter-Strike 2, con tutte le partite e i tornei.">
+<meta name="claude:search" content="Classifica non ufficiale delle squadre e dei giocatori italiani di Counter-Strike 2, con tutte le partite e i tornei. Si cercano e filtrano gli elenchi, poi si apre una squadra, un giocatore, una partita o un torneo per vedere punteggi, formazioni e statistiche. Testata blu sopra elenchi a righe. Anche: Italian CS2 leaderboard, ranking esports, VRS.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a33);--ink:light-dark(#0a1a30,#eef4fc);--soft:light-dark(#50617a,#a3b6d0);--line:light-dark(#d5deea,#21395c);--hover:light-dark(#eaf2fd,#0e2747);--blue:light-dark(#0057b8,#5aa5ff);--head:light-dark(#0057b8,#00397a);--up:light-dark(#0b7a45,#58d39a);--down:light-dark(#c22a1f,#ff8d80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;font-variant-ligatures:none}
+header,main,footer{padding-inline:max(16px,calc((100vw - 1160px)/2))}
+header{background:var(--head);color:#fff;padding-top:28px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(34px,5vw,46px)}h3{font-size:25px;margin:36px 0 8px}
+header p{margin:8px 0 0;max-width:68ch}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:20px -12px 0}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;min-height:46px;border-bottom:4px solid transparent}
+nav a:hover{border-color:#ffffff80}nav a[aria-current]{border-color:#fff}
+main{padding-block:28px 56px;min-height:60vh}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}nav a:focus-visible{outline-color:#fff;outline-offset:-3px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;align-items:end}
+.tools label{font-size:14px;color:var(--soft);display:grid;gap:3px}.tools label:first-child{flex:1 1 220px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:4px;height:44px;padding:0 10px;width:100%}
+.count,.note{color:var(--soft);font-size:15px;margin:0 0 8px;max-width:75ch}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list a{display:grid;gap:4px 16px;align-items:center;color:inherit;text-decoration:none;padding:10px 8px;border-bottom:1px solid var(--line)}
+.list a:hover{background:var(--hover)}
+.list b{font-weight:600;overflow-wrap:anywhere}.list small{display:block;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.team a{grid-template-columns:36px minmax(0,1fr) 260px 60px 64px}
+.player a{grid-template-columns:36px minmax(0,1fr) 78px 78px 64px 72px 64px}
+.match a{grid-template-columns:86px minmax(0,1fr) 48px minmax(0,1fr) 200px}.match span{overflow-wrap:anywhere}
+.event a{grid-template-columns:44px minmax(0,1fr) 190px 110px}
+.pos{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--soft)}
+.pts{font:700 28px/1 "Barlow Condensed",sans-serif;text-align:right}
+.num{text-align:right}.num small{font-size:13px}
+.track{position:relative;height:20px;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+.track i{position:absolute;top:5px;width:1px;height:10px;background:var(--soft)}
+.track u{position:absolute;top:4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--blue)}
+.scale{position:relative;height:20px;font-size:13px;color:var(--soft)}.scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scalerow{display:grid;grid-template-columns:36px minmax(0,1fr) 260px 60px 64px;gap:16px;padding:0 8px;font-size:13px;color:var(--soft)}
+.score{text-align:center;font:700 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap}.r{text-align:right}
+.up{color:var(--up)}.down{color:var(--down)}
+.facts{display:flex;flex-wrap:wrap;gap:14px 36px;margin:18px 0 8px;padding:0}.facts div{display:flex;flex-direction:column-reverse}
+.facts dt{font-size:14px;color:var(--soft)}.facts dd{margin:0;font:700 32px/1.1 "Barlow Condensed",sans-serif}
+.chart{position:relative;margin-top:8px}.chart svg{display:block;width:100%;height:220px;touch-action:pan-y}
+.chart text{fill:var(--soft);font-size:13px}.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:6px 9px;border-radius:4px;max-width:210px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th{font-weight:500;font-size:14px;color:var(--soft)}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere}
+.back{display:inline-block;padding:8px 0;margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;font-size:14px;color:var(--soft)}
+li>p{margin:0}.rules li{margin:0 0 12px;max-width:72ch}
+@media(max-width:760px){
+nav{gap:0;margin-inline:-6px}nav a{padding-inline:6px}
+.team a{grid-template-columns:30px minmax(0,1fr) 64px}.team .bar{grid-column:2/4;grid-row:2}.team .wl{display:none}.scalerow{display:none}
+.player a{grid-template-columns:30px minmax(0,1fr) 68px 60px}.player .opt{display:none}
+.match a{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);column-gap:10px}.match .when,.match .what{grid-column:1/4;font-size:14px;color:var(--soft)}.match .when{grid-row:1}
+.event a{grid-template-columns:36px minmax(0,1fr)}.event .opt{grid-column:2}
+td,th{padding:8px 5px}}
+@media(min-width:761px){.phone{display:none}}
+</style></head><body>
+<header><h1>Classifica CS2 italiana</h1><p id="sub"></p>
+<nav aria-label="Sezioni"><a href="#squadre">Squadre</a><a href="#giocatori">Giocatori</a><a href="#partite">Partite</a><a href="#tornei">Tornei</a><a href="#regole">Regole</a></nav></header>
+<main id="view" tabindex="-1" style="outline:0"></main>
+<footer>Dati delle partite da FACEIT. Formula del punteggio dai Regional Standings di Valve. Sito non ufficiale, non affiliato a Valve, FACEIT o agli organizzatori dei tornei.</footer>
+<script src="data.js"></script>
+<script>
+{
+const D = window.DATA, view = document.getElementById('view');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const by = list => new Map(list.map(x => [x.id, x]));
+const teams = by(D.teams), players = by(D.players), events = by(D.events), matches = by(D.matches);
+const fmt = o => { const f = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', ...o }); return t => f.format(t * 1000); };
+const day = fmt({ day: 'numeric', month: 'short' }), long = fmt({ day: 'numeric', month: 'long', year: 'numeric' }), clock = fmt({ day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const num = (v, digits = 0) => v.toLocaleString('it-IT', { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false });
+const signed = v => { const s = num(Math.abs(v), 1); return s === '0,0' ? s : (v < 0 ? '−' : '+') + s; };
+const delta = v => `<span class="${v >= .05 ? 'up' : v <= -.05 ? 'down' : ''}">${signed(v)}</span>`;
+const divName = d => d === '-' ? 'Nessuna lega' : 'Lega ' + d;
+const plural = (n, word, many) => `${n} ${n === 1 ? word : many}`;
+const mapName = m => { const s = m.replace(/^de_/, ''); return s === 'dust2' ? 'Dust II' : s[0].toUpperCase() + s.slice(1); };
+const country = c => { try { return c === 'unknown' ? 'sconosciuto' : new Intl.DisplayNames('it', { type: 'region' }).of(c.toUpperCase()); } catch { return c.toUpperCase(); } };
+
+// Positions: equal ratings share the same one.
+const rank = list => list.sort((a, b) => b.rating - a.rating).forEach((x, i) => { x.pos = i && list[i - 1].rating - x.rating < 1e-6 ? list[i - 1].pos : i + 1; });
+const ranked = D.teams.filter(t => t.rating !== null);
+rank(ranked); rank(D.players);
+D.matches.sort((a, b) => b.time - a.time);
+
+for (const x of [...D.players, ...D.teams]) x.matches = [];
+for (const e of D.events) e.matches = [];
+for (const p of D.players) Object.assign(p, { k: 0, d: 0, a: 0, hs: 0, dmg: 0, rounds: 0 });
+for (const m of D.matches) {
+  events.get(m.event).matches.push(m);
+  m.sides.forEach((s, i) => {
+    teams.get(s.team).matches.push([m, i]);
+    for (const [id, k, d, a, hs, dmg, rounds] of s.players) {
+      const p = players.get(id);
+      p.matches.push([m, i]);
+      p.k += k; p.d += d; p.a += a; p.hs += hs; p.dmg += dmg; p.rounds += rounds;
+    }
+  });
+}
+const kd = p => p.k / Math.max(1, p.d), adr = p => p.dmg / Math.max(1, p.rounds);
+const teamDivs = t => [...D.divisions.map(d => d.name), '-'].filter(d => t.lineup.some(id => players.get(id).division === d));
+const mainDiv = t => { const n = d => t.lineup.filter(id => players.get(id).division === d).length; return teamDivs(t).sort((a, b) => n(b) - n(a))[0]; };
+
+// Rating position on a shared scale, with a tick where each division starts.
+const all = ranked.map(t => t.rating), lo = Math.min(...all) - 40, hi = Math.max(...all) + 40, at = v => (v - lo) / (hi - lo) * 100;
+const ticks = D.divisions.map(d => `<i style="left:${at(d.start)}%"></i>`).join('');
+
+const list = (cls, rows) => rows.length ? `<ol class="list ${cls}">${rows.join('')}</ol>` : '<p class="note">Nessun risultato. Prova un\'altra ricerca o un altro filtro.</p>';
+const teamRow = t => `<li><a href="#team-${t.id}"><span class="pos">${t.pos ?? '–'}</span><span><b>${esc(t.name)}</b><small>${t.lineup.map(id => esc(players.get(id).nick)).join(', ')}<span class="phone"> · ${t.wins}–${t.losses}</span></small></span><span class="track bar">${ticks}<u style="left:${at(t.rating)}%"></u></span><span class="num wl">${t.wins}–${t.losses}</span><span class="pts">${num(t.rating)}</span></a></li>`;
+const playerRow = p => `<li><a href="#player-${p.id}"><span class="pos">${p.pos}</span><span><b>${esc(p.nick)}</b><small>${esc(teams.get(p.team).name)} · ${divName(p.division)}</small></span><span class="num opt">${num(kd(p), 2)}<small>K/D</small></span><span class="num opt">${num(adr(p))}<small>ADR</small></span><span class="num opt">${p.wins}–${p.losses}<small>V–S</small></span><span class="num">${delta(p.rating - p.start)}<small>variazione</small></span><span class="pts">${num(p.rating)}</span></a></li>`;
+const score = m => m.maps.length === 1 ? m.maps[0].slice(1) : [1, 2].map(i => m.maps.filter(x => x[i] > x[3 - i]).length);
+// mine: which side's point of view to show, for team and player pages
+const matchRow = (m, mine = 0) => {
+  const s = [m.sides[mine], m.sides[1 - mine]], sc = score(m), [x, y] = mine ? [sc[1], sc[0]] : sc;
+  const name = (side, won) => won ? `<b>${esc(teams.get(side.team).name)}</b>` : esc(teams.get(side.team).name);
+  return `<li><a href="#match-${m.id}"><span class="when">${day(m.time)}</span><span class="r">${name(s[0], !mine)}<small>${delta(s[0].change)}</small></span><span class="score">${x}–${y}</span><span>${name(s[1], mine)}<small>${delta(s[1].change)}</small></span><small class="what">${esc(events.get(m.event).name)}<br>${m.maps.map(z => mapName(z[0])).join(', ')}</small></a></li>`;
+};
+
+const saved = { teams: { q: '', div: '' }, players: { q: '', div: '', sort: 'rating' }, matches: { q: '', event: '' } };
+const opts = (pairs, now) => pairs.map(([v, l]) => `<option value="${esc(v)}"${v === now ? ' selected' : ''}>${esc(l)}</option>`).join('');
+const divOpts = [['', 'Tutte le divisioni'], ...[...D.divisions.map(d => d.name), '-'].map(d => [d, divName(d)])];
+const searchBox = (page, label) => `<label>${label}<input id="${page}-q" data-k="q" type="search" value="${esc(saved[page].q)}" autocomplete="off"></label>`;
+const has = (q, ...words) => words.some(w => w.toLowerCase().includes(q.trim().toLowerCase()));
+const sorts = { rating: ['Punteggio', p => p.rating], change: ['Punti guadagnati', p => p.rating - p.start], kd: ['K/D', kd], adr: ['ADR', adr], games: ['Partite giocate', p => p.matches.length] };
+
+// A page with tools above a list that redraws as you type.
+function listPage(page, tools, draw) {
+  view.innerHTML = `<div class="tools">${tools}</div><div id="out"></div>`;
+  const out = document.getElementById('out'), run = () => { out.innerHTML = draw(saved[page]); };
+  view.querySelectorAll('[data-k]').forEach(e => e.addEventListener('input', () => { saved[page][e.dataset.k] = e.value; run(); }));
+  run();
+}
+const pages = {
+  squadre: () => listPage('teams', searchBox('teams', 'Cerca una squadra o un giocatore') + `<label>Divisione<select id="teams-div" data-k="div">${opts(divOpts, saved.teams.div)}</select></label>`, f => {
+    const rows = ranked.filter(t => (!f.div || mainDiv(t) === f.div) && has(f.q, t.name, ...t.lineup.map(id => players.get(id).nick)));
+    return `<p class="count">${plural(rows.length, 'squadra', 'squadre')}</p><div class="scalerow"><span></span><span></span><span class="scale">${D.divisions.map(d => `<span style="left:${at(d.start)}%">${d.name} ${d.start}</span>`).join('')}</span><span class="num">V–S</span><span class="num">Punti</span></div>` + list('team', rows.map(teamRow));
+  }),
+  giocatori: () => listPage('players', searchBox('players', 'Cerca un giocatore o una squadra') + `<label>Divisione<select id="players-div" data-k="div">${opts(divOpts, saved.players.div)}</select></label><label>Ordina per<select id="players-sort" data-k="sort">${opts(Object.entries(sorts).map(([k, v]) => [k, v[0]]), saved.players.sort)}</select></label>`, f => {
+    const key = sorts[f.sort][1], rows = D.players.filter(p => (!f.div || p.division === f.div) && has(f.q, p.nick, teams.get(p.team).name)).sort((a, b) => key(b) - key(a));
+    return `<p class="count">${plural(rows.length, 'giocatore', 'giocatori')}. Il numero a sinistra è la posizione per punteggio.</p>` + list('player', rows.map(playerRow));
+  }),
+  partite: () => listPage('matches', searchBox('matches', 'Cerca una squadra o un giocatore') + `<label>Torneo<select id="matches-event" data-k="event">${opts([['', 'Tutti i tornei'], ...eventList.map(e => [e.id, `${e.name} (${day(e.first)})`])], saved.matches.event)}</select></label>`, f => {
+    const rows = D.matches.filter(m => (!f.event || m.event === f.event) && has(f.q, ...m.sides.flatMap(s => [teams.get(s.team).name, ...s.players.map(p => players.get(p[0]).nick)])));
+    return `<p class="count">${plural(rows.length, 'partita', 'partite')}, il vincitore è a sinistra. I numeri colorati sono i punti guadagnati o persi da ogni giocatore della formazione.</p>` + list('match', rows.map(m => matchRow(m)));
+  }),
+  tornei: () => { view.innerHTML = `<p class="count">${plural(eventList.length, 'torneo', 'tornei')}, dal più recente</p>` + list('event', eventList.map(e => `<li><a href="#event-${e.id}"><span class="pos">${e.division === '-' ? '–' : e.division}</span><b>${esc(e.name)}</b><span class="opt">${span(e)}</span><span class="opt">${plural(e.matches.length, 'partita', 'partite')}</span></a></li>`)); },
+  regole: () => { view.innerHTML = `<h2>Come funziona la classifica</h2><h3>Da dove partono i giocatori</h3><p class="note">Dipende dalla divisione più alta in cui hanno giocato, anche una sola volta.</p><dl class="facts">${D.divisions.map(d => `<div><dt>Lega ${d.name}</dt><dd>${d.start}</dd></div>`).join('')}<div><dt>Solo altri tornei</dt><dd>${D.otherStart}</dd></div></dl>
+<h3>Cosa cambia il punteggio</h3><ul class="rules"><li>Il punteggio è dei giocatori. Una formazione vale la media dei suoi giocatori.</li><li>Dopo una partita ogni giocatore della formazione vincente guadagna gli stessi punti, e quelli della perdente li perdono. Battere una formazione più forte ne dà di più.</li><li>Le partite contano per intero per 30 giorni, poi sempre meno, fino a non contare più dopo un anno.</li><li>La formazione è composta da chi ha giocato la prima mappa. Le vittorie a tavolino non contano.</li><li>Montepremi, Elo FACEIT, K/D e ADR non influiscono sul punteggio.</li></ul>
+<h3>Come sono classificate le squadre</h3><ul class="rules"><li>Il punteggio di una squadra è la media della sua ultima formazione in lega. Per le squadre che non hanno mai giocato in lega vale l'ultima formazione negli altri tornei.</li><li>Un giocatore appartiene all'ultima squadra con cui ha giocato in Lega S, A, B o C. Gli altri tornei decidono solo per chi non ha mai giocato in lega.</li><li>Le squadre a cui restano meno di 3 di quei giocatori non sono in classifica, ma la loro pagina e le loro partite restano consultabili.</li></ul>`; },
+};
+const eventList = D.events.map(e => Object.assign(e, { first: Math.min(...e.matches.map(m => m.time)), end: Math.max(...e.matches.map(m => m.time)) })).sort((a, b) => b.first - a.first);
+const span = e => day(e.first) === day(e.end) ? long(e.end) : `${day(e.first)} – ${long(e.end)}`;
+
+const facts = rows => `<dl class="facts">${rows.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const back = (to, label) => `<a class="back" href="#${to}">← ${label}</a>`;
+const teamLink = id => `<a href="#team-${id}">${esc(teams.get(id).name)}</a>`;
+const playerLink = id => `<a href="#player-${id}">${esc(players.get(id).nick)}</a>`;
+const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`;
+
+const details = {
+  team(t) {
+    const past = [...new Set(t.matches.flatMap(([m, i]) => m.sides[i].players.map(p => p[0])))].filter(id => !t.lineup.includes(id));
+    view.innerHTML = back('squadre', 'Squadre') + `<h2>${esc(t.name)}</h2>` + facts([...(t.rating === null ? [] : [['Posizione', t.pos], ['Punteggio', num(t.rating)]]), ['Vinte–perse', `${t.wins}–${t.losses}`], ['Ultima partita', day(t.last)]])
+      + (t.rating === null ? '<p class="note">Non in classifica: meno di 3 giocatori della sua ultima formazione fanno ancora parte di questa squadra.</p>' : '')
+      + `<h3>${t.rating === null ? 'Ultima formazione' : 'Formazione attuale'}</h3>` + list('player', t.lineup.map(id => players.get(id)).sort((a, b) => b.rating - a.rating).map(playerRow))
+      + (past.length ? `<h3>Hanno giocato anche per questa squadra</h3><p>${past.map(playerLink).join(', ')}</p>` : '')
+      + `<h3>Partite</h3><p class="note">${esc(t.name)} a sinistra</p>` + list('match', t.matches.map(([m, i]) => matchRow(m, i)));
+  },
+  player(p) {
+    const played = [...new Set(p.matches.map(([m, i]) => m.sides[i].team))];
+    view.innerHTML = back('giocatori', 'Giocatori') + `<h2>${esc(p.nick)}</h2><p>${teamLink(p.team)} · ${divName(p.division)} · Paese su FACEIT: ${esc(country(p.country))} · ${ext('https://www.faceit.com/en/players/' + encodeURIComponent(p.nick), 'Profilo FACEIT')}</p>`
+      + facts([['Posizione', p.pos], ['Punteggio', num(p.rating)], ['Vinte–perse', `${p.wins}–${p.losses}`], ['K/D', num(kd(p), 2)], ['ADR', num(adr(p))], ['Colpi alla testa', (100 * p.hs / Math.max(1, p.k)).toFixed(0) + '%'], ['Uccisioni', p.k], ['Morti', p.d], ['Assist', p.a]])
+      + '<h3>Punteggio dopo ogni partita</h3><div class="chart"><svg role="img" aria-label="Grafico del punteggio dopo ogni partita"></svg><div class="tip" hidden></div></div>'
+      + (played.length > 1 ? `<h3>Squadre</h3><p>${played.map(teamLink).join(', ')}</p>` : '')
+      + `<h3>Partite</h3><p class="note">La squadra di ${esc(p.nick)} è a sinistra</p>` + list('match', p.matches.map(([m, i]) => matchRow(m, i)));
+    chart(p);
+  },
+  match(m) {
+    const sc = score(m), table = i => { const s = m.sides[i]; return `<h3>${teamLink(s.team)}</h3><p class="note">Punteggio della formazione prima della partita ${num(s.before)}, variazione ${delta(s.change)}</p><div class="scroll"><table><thead><tr><th>Giocatore</th><th>K</th><th>D</th><th>A</th><th>K/D</th><th>ADR</th><th>HS%</th></tr></thead><tbody>${[...s.players].sort((a, b) => b[1] - a[1]).map(([id, k, d, a, hs, dmg, r]) => `<tr><td>${playerLink(id)}</td><td>${k}</td><td>${d}</td><td>${a}</td><td>${num(k / Math.max(1, d), 2)}</td><td>${(dmg / Math.max(1, r)).toFixed(0)}</td><td>${(100 * hs / Math.max(1, k)).toFixed(0)}</td></tr>`).join('')}</tbody></table></div>`; };
+    view.innerHTML = back('partite', 'Partite') + `<h2>${esc(teams.get(m.sides[0].team).name)} ${sc[0]}–${sc[1]} ${esc(teams.get(m.sides[1].team).name)}</h2><p>${clock(m.time)} · <a href="#event-${m.event}">${esc(events.get(m.event).name)}</a> · ${ext('https://www.faceit.com/en/cs2/room/' + m.id, 'Partita su FACEIT')}</p>`
+      + facts([...m.maps.map(x => [mapName(x[0]), `${x[1]}–${x[2]}`]), ['Peso in base alla data', (m.weight * 100).toFixed(0) + '%']]) + table(0) + table(1);
+  },
+  event(e) {
+    const rec = new Map();
+    for (const m of e.matches) m.sides.forEach((s, i) => { const r = rec.get(s.team) || [0, 0]; r[i]++; rec.set(s.team, r); });
+    view.innerHTML = back('tornei', 'Tornei') + `<h2>${esc(e.name)}</h2>` + facts([['Divisione', e.division === '-' ? 'Nessuna' : e.division], ['Partite giocate', e.matches.length], ['Squadre', rec.size]]) + `<p>${span(e)}</p>`
+      + `<h3>Squadre per vittorie</h3><p class="note">Solo le partite giocate su FACEIT: mancano quelle vinte a tavolino, quindi non è la classifica finale ufficiale.</p><div class="scroll"><table><thead><tr><th>Squadra</th><th>Vinte</th><th>Perse</th></tr></thead><tbody>${[...rec].sort((a, b) => b[1][0] - a[1][0] || a[1][1] - b[1][1]).map(([id, r]) => `<tr><td>${teamLink(id)}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div><h3>Partite</h3>` + list('match', e.matches.map(m => matchRow(m)));
+  },
+};
+
+let watcher;
+function chart(p) {
+  const svg = view.querySelector('.chart svg'), tip = view.querySelector('.tip');
+  let v = p.start;
+  const pts = [{ v, text: 'Inizio' }];
+  for (const [m, i] of [...p.matches].reverse()) {
+    v += m.sides[i].change;
+    pts.push({ v, text: `${day(m.time)}, ${i ? 'persa contro' : 'vinta contro'} ${teams.get(m.sides[1 - i].team).name}` });
+  }
+  const vs = pts.map(q => q.v), mid = (Math.min(...vs) + Math.max(...vs)) / 2, half = Math.max(30, (Math.max(...vs) - Math.min(...vs)) / 2 * 1.15);
+  const H = 220, L = 46, R = 50, y = q => 14 + (mid + half - q) / (2 * half) * (H - 44);
+  let x;
+  const draw = () => {
+    const W = svg.clientWidth; x = i => L + i / (pts.length - 1) * (W - L - R);
+    const step = half > 60 ? 50 : 20, grid = [];
+    for (let g = Math.ceil((mid - half) / step) * step; g <= mid + half; g += step) grid.push(g);
+    svg.innerHTML = grid.map(g => `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(g) + 4}" text-anchor="end">${g}</text>`).join('')
+      + `<polyline fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" points="${pts.map((q, i) => `${x(i)},${y(q.v)}`).join(' ')}"/>`
+      + pts.map((q, i) => `<circle cx="${x(i)}" cy="${y(q.v)}" r="4" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/>`).join('')
+      + `<text x="${x(pts.length - 1) + 9}" y="${y(v) + 5}" style="fill:var(--ink);font-weight:600;font-size:15px">${v.toFixed(0)}</text><text x="${L}" y="${H - 6}">Inizio</text><text x="${W - R}" y="${H - 6}" text-anchor="end">Ultima partita</text>`;
+  };
+  watcher = new ResizeObserver(draw); watcher.observe(svg);
+  svg.addEventListener('pointermove', e => {
+    const box = svg.getBoundingClientRect(), i = Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - box.left - L) / (box.width - L - R) * (pts.length - 1))));
+    tip.hidden = false; tip.textContent = `${pts[i].v.toFixed(0)} · ${pts[i].text}`;
+    tip.style.left = Math.max(0, Math.min(box.width - tip.offsetWidth, x(i) - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (y(pts[i].v) > 90 ? y(pts[i].v) - tip.offsetHeight - 12 : y(pts[i].v) + 14) + 'px';
+  });
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+}
+
+document.getElementById('sub').textContent = `${ranked.length} squadre in classifica e ${D.players.length} giocatori, da ${D.matches.length} partite fino al ${long(D.end)}.`;
+const tabOf = { team: 'squadre', player: 'giocatori', match: 'partite', event: 'tornei' }, stores = { team: teams, player: players, match: matches, event: events }, scrolls = {};
+let shown;
+function route() {
+  const hash = location.hash.slice(1), cut = hash.indexOf('-'), kind = hash.slice(0, cut), item = stores[kind]?.get(hash.slice(cut + 1));
+  if (shown !== undefined) scrolls[shown] = lastY;
+  watcher?.disconnect();
+  const page = item ? tabOf[kind] : Object.hasOwn(pages, hash) ? hash : 'squadre';
+  item ? details[kind](item) : pages[page]();
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (shown !== undefined) { view.focus({ preventScroll: true }); scrollTo(0, item ? 0 : scrolls[hash] || 0); }
+  shown = hash; lastY = scrollY;
+}
+let lastY = 0;
+addEventListener('scroll', () => { if (location.hash.slice(1) === shown) lastY = scrollY; }, { passive: true });
+addEventListener('hashchange', route);
+route();
+}
+</script></body></html>

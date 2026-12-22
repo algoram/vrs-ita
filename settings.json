@@ -1,0 +1,20 @@
+{
+    "divisions": [
+        { "name": "S", "start": 1500, "events": ["LEGA ITALGO S", "SKEPSIS VS REGHIUM", "MACKO VS HUSKIES", "BLIND OWLS VS MACKO"] },
+        { "name": "A", "start": 1200, "events": ["LEGA ITALGO A"] },
+        { "name": "B", "start": 1000, "events": ["LEGA ITALGO B"] },
+        { "name": "C", "start": 800, "events": ["LEGA ITALGO C"] }
+    ],
+    "otherStart": 1100,
+    "teams": [
+        {
+            "id": "432a42eb-abf4-41ee-adc7-fc660c3b56eb",
+            "name": "Reghium Esports",
+            "otherIds": [
+                "c1972a48-f5f0-4cee-be31-7f2a139228aa",
+                "71d718b5-74c2-4e55-b3cf-d39cd10a9e44",
+                "73b01796-b43e-44f4-a0e1-f0d6e4f0b182"
+            ]
+        }
+    ]
+}
