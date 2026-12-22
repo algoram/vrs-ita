@@ -23640,6 +23640,123 @@ window.DATA = {
    ]
   },
   {
+   "id": "manual-1797094800-blind-owls",
+   "time": 1797094800,
+   "event": "manual-perfect-match-lan-torino-13-dicembre",
+   "weight": 1,
+   "score": [
+    2,
+    0
+   ],
+   "maps": [],
+   "sides": [
+    {
+     "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
+     "before": 1570.5445801982153,
+     "change": 8.391396648002228,
+     "players": [
+      [
+       "4887995c-cd14-40d3-9cc2-4cf5362a5f70",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "0afaf5a2-e142-498d-9465-46356950a4d1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "fe2f4b97-1d54-40ed-b945-7839d32838fb",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "97a8cf8c-1510-4849-9d6b-9cac6904b1e0",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "734dc7f9-d45b-4a58-acc7-32e41cac4864",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "team": "224d59aa-cfa4-49e3-9022-2d3aa7fd12ce",
+     "before": 1398.1343400377211,
+     "change": -8.391396648002228,
+     "players": [
+      [
+       "482c34ae-c45f-426f-84f9-4fe1741857cc",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "6c22b590-5d92-4e6c-8a50-ac79227a8f6f",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "29b12542-7788-4357-a72e-99fc8f9c3fdb",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "84441189-2b56-4e18-928b-89cbe1e07d90",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "7ee43260-0c4f-4d99-97bb-6a9a1af6c0e4",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "1-f9e62675-a2bb-4509-8f6e-ad48618324ea",
    "time": 1797196299,
    "event": "f0726ccf-fb8d-4cc2-99cf-e3f56a583a0d",
@@ -23784,7 +23901,7 @@ window.DATA = {
     {
      "team": "4130c914-1718-4536-8d42-18a84be87f37",
      "before": 1539.4405170432105,
-     "change": 16.588220020035124,
+     "change": 16.871408644540224,
      "players": [
       [
        "caaa1a11-879a-476c-bedb-c815a227f2d4",
@@ -23835,8 +23952,8 @@ window.DATA = {
     },
     {
      "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
-     "before": 1574.989112451471,
-     "change": -16.588220020035124,
+     "before": 1581.7022297698727,
+     "change": -16.871408644540224,
      "players": [
       [
        "e92b2162-552e-4133-865c-18fbece2c7d7",
@@ -23990,6 +24107,11 @@ window.DATA = {
    "division": "-"
   },
   {
+   "id": "manual-perfect-match-lan-torino-13-dicembre",
+   "name": "PERFECT MATCH - LAN TORINO 13 DICEMBRE",
+   "division": "-"
+  },
+  {
    "id": "31598b8f-08e9-40f2-9f2b-db17a9339095",
    "name": "BLIND OWLS VS MACKO",
    "division": "S"
@@ -24020,9 +24142,9 @@ window.DATA = {
    "country": "it",
    "division": "S",
    "start": 1500,
-   "rating": 1573.1385617482601,
+   "rating": 1581.2467697717573,
    "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
-   "wins": 13,
+   "wins": 14,
    "losses": 3
   },
   {
@@ -24031,20 +24153,9 @@ window.DATA = {
    "country": "it",
    "division": "S",
    "start": 1500,
-   "rating": 1567.3094394201921,
+   "rating": 1575.4176474436892,
    "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
-   "wins": 15,
-   "losses": 3
-  },
-  {
-   "id": "e92b2162-552e-4133-865c-18fbece2c7d7",
-   "nick": "boosta-",
-   "country": "it",
-   "division": "S",
-   "start": 1500,
-   "rating": 1567.3094394201921,
-   "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
-   "wins": 15,
+   "wins": 16,
    "losses": 3
   },
   {
@@ -24053,7 +24164,29 @@ window.DATA = {
    "country": "hk",
    "division": "S",
    "start": 1500,
-   "rating": 1567.3094394201921,
+   "rating": 1575.4176474436892,
+   "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
+   "wins": 16,
+   "losses": 3
+  },
+  {
+   "id": "734dc7f9-d45b-4a58-acc7-32e41cac4864",
+   "nick": "shooterwOw-",
+   "country": "it",
+   "division": "S",
+   "start": 1500,
+   "rating": 1570.06639482195,
+   "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
+   "wins": 9,
+   "losses": 1
+  },
+  {
+   "id": "e92b2162-552e-4133-865c-18fbece2c7d7",
+   "nick": "boosta-",
+   "country": "it",
+   "division": "S",
+   "start": 1500,
+   "rating": 1567.026250795687,
    "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
    "wins": 15,
    "losses": 3
@@ -24064,21 +24197,10 @@ window.DATA = {
    "country": "cn",
    "division": "S",
    "start": 1500,
-   "rating": 1564.5998132107093,
+   "rating": 1564.8830018352144,
    "team": "4130c914-1718-4536-8d42-18a84be87f37",
    "wins": 7,
    "losses": 4
-  },
-  {
-   "id": "734dc7f9-d45b-4a58-acc7-32e41cac4864",
-   "nick": "shooterwOw-",
-   "country": "it",
-   "division": "S",
-   "start": 1500,
-   "rating": 1561.6749981739479,
-   "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
-   "wins": 8,
-   "losses": 1
   },
   {
    "id": "982ba232-bf6b-4f99-a09a-35f75c5c98ac",
@@ -24086,7 +24208,7 @@ window.DATA = {
    "country": "es",
    "division": "S",
    "start": 1500,
-   "rating": 1559.7757337830121,
+   "rating": 1560.0589224075172,
    "team": "4130c914-1718-4536-8d42-18a84be87f37",
    "wins": 5,
    "losses": 1
@@ -24097,7 +24219,7 @@ window.DATA = {
    "country": "es",
    "division": "S",
    "start": 1500,
-   "rating": 1559.7757337830121,
+   "rating": 1560.0589224075172,
    "team": "4130c914-1718-4536-8d42-18a84be87f37",
    "wins": 5,
    "losses": 1
@@ -24108,7 +24230,7 @@ window.DATA = {
    "country": "it",
    "division": "S",
    "start": 1500,
-   "rating": 1551.9069084073183,
+   "rating": 1552.1900970318234,
    "team": "4130c914-1718-4536-8d42-18a84be87f37",
    "wins": 5,
    "losses": 2
@@ -24130,9 +24252,20 @@ window.DATA = {
    "country": "it",
    "division": "S",
    "start": 1500,
-   "rating": 1544.0854961321754,
+   "rating": 1544.3686847566805,
    "team": "4130c914-1718-4536-8d42-18a84be87f37",
    "wins": 5,
+   "losses": 3
+  },
+  {
+   "id": "0afaf5a2-e142-498d-9465-46356950a4d1",
+   "nick": "rave666",
+   "country": "jp",
+   "division": "S",
+   "start": 1500,
+   "rating": 1525.0457901718403,
+   "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
+   "wins": 12,
    "losses": 3
   },
   {
@@ -24141,32 +24274,10 @@ window.DATA = {
    "country": "it",
    "division": "S",
    "start": 1500,
-   "rating": 1524.0963355775789,
+   "rating": 1515.7049389295767,
    "team": "224d59aa-cfa4-49e3-9022-2d3aa7fd12ce",
    "wins": 8,
-   "losses": 2
-  },
-  {
-   "id": "0afaf5a2-e142-498d-9465-46356950a4d1",
-   "nick": "rave666",
-   "country": "jp",
-   "division": "S",
-   "start": 1500,
-   "rating": 1516.9375821483432,
-   "team": "02c49338-c314-415a-8a26-ceb976fc3ff5",
-   "wins": 11,
    "losses": 3
-  },
-  {
-   "id": "6c22b590-5d92-4e6c-8a50-ac79227a8f6f",
-   "nick": "RikyRini",
-   "country": "it",
-   "division": "S",
-   "start": 1500,
-   "rating": 1516.2654782491265,
-   "team": "224d59aa-cfa4-49e3-9022-2d3aa7fd12ce",
-   "wins": 9,
-   "losses": 5
   },
   {
    "id": "f619dc62-8ae5-4bdd-8ae2-2ca50bda0a69",
@@ -24178,6 +24289,17 @@ window.DATA = {
    "team": "432a42eb-abf4-41ee-adc7-fc660c3b56eb",
    "wins": 4,
    "losses": 3
+  },
+  {
+   "id": "6c22b590-5d92-4e6c-8a50-ac79227a8f6f",
+   "nick": "RikyRini",
+   "country": "it",
+   "division": "S",
+   "start": 1500,
+   "rating": 1507.8740816011243,
+   "team": "224d59aa-cfa4-49e3-9022-2d3aa7fd12ce",
+   "wins": 9,
+   "losses": 6
   },
   {
    "id": "1bc09951-0c8c-4441-bf31-8cc0859794a6",
@@ -24257,17 +24379,6 @@ window.DATA = {
    "losses": 1
   },
   {
-   "id": "482c34ae-c45f-426f-84f9-4fe1741857cc",
-   "nick": "algoram",
-   "country": "it",
-   "division": "S",
-   "start": 1500,
-   "rating": 1494.1344112326647,
-   "team": "224d59aa-cfa4-49e3-9022-2d3aa7fd12ce",
-   "wins": 7,
-   "losses": 6
-  },
-  {
    "id": "76b81a1a-e151-4121-a8e2-d6cb8d92e369",
    "nick": "Smokamax",
    "country": "it",
@@ -24343,6 +24454,17 @@ window.DATA = {
    "team": "914876d6-9d72-4c35-b665-0f4cfc095d03",
    "wins": 1,
    "losses": 2
+  },
+  {
+   "id": "482c34ae-c45f-426f-84f9-4fe1741857cc",
+   "nick": "algoram",
+   "country": "it",
+   "division": "S",
+   "start": 1500,
+   "rating": 1485.7430145846624,
+   "team": "224d59aa-cfa4-49e3-9022-2d3aa7fd12ce",
+   "wins": 7,
+   "losses": 7
   },
   {
    "id": "76a3f509-697e-4e01-bffc-9ddbde3496e9",
@@ -24653,17 +24775,6 @@ window.DATA = {
    "losses": 3
   },
   {
-   "id": "84441189-2b56-4e18-928b-89cbe1e07d90",
-   "nick": "phaanda",
-   "country": "it",
-   "division": "A",
-   "start": 1200,
-   "rating": 1238.400738453828,
-   "team": "e3253a01-a7a8-472e-8579-b8daded59619",
-   "wins": 4,
-   "losses": 2
-  },
-  {
    "id": "0e7c75f6-c803-4d7d-abe8-196617b0a64f",
    "nick": "LYuk0414",
    "country": "it",
@@ -24673,6 +24784,17 @@ window.DATA = {
    "team": "6f8d2658-c242-419d-87f1-e237d390b849",
    "wins": 5,
    "losses": 4
+  },
+  {
+   "id": "84441189-2b56-4e18-928b-89cbe1e07d90",
+   "nick": "phaanda",
+   "country": "it",
+   "division": "A",
+   "start": 1200,
+   "rating": 1230.0093418058257,
+   "team": "e3253a01-a7a8-472e-8579-b8daded59619",
+   "wins": 4,
+   "losses": 3
   },
   {
    "id": "54b87e5a-b6e2-4fec-931b-139f05d4143d",
@@ -24739,17 +24861,6 @@ window.DATA = {
    "team": "cbeff276-08d0-4a50-a000-6005017b9998",
    "wins": 4,
    "losses": 3
-  },
-  {
-   "id": "7ee43260-0c4f-4d99-97bb-6a9a1af6c0e4",
-   "nick": "dubbay01",
-   "country": "it",
-   "division": "A",
-   "start": 1200,
-   "rating": 1217.7747366754063,
-   "team": "44170531-85aa-4cfe-979c-ff3798076355",
-   "wins": 5,
-   "losses": 4
   },
   {
    "id": "1230497a-f613-46dd-b187-5a3f0657ab2f",
@@ -24882,6 +24993,17 @@ window.DATA = {
    "team": "99420bb4-ce37-4cb8-b94e-748f0199875e",
    "wins": 2,
    "losses": 4
+  },
+  {
+   "id": "7ee43260-0c4f-4d99-97bb-6a9a1af6c0e4",
+   "nick": "dubbay01",
+   "country": "it",
+   "division": "A",
+   "start": 1200,
+   "rating": 1209.383340027404,
+   "team": "44170531-85aa-4cfe-979c-ff3798076355",
+   "wins": 5,
+   "losses": 5
   },
   {
    "id": "eefd47b9-dec3-4061-a142-5a6a709b031b",
@@ -29432,9 +29554,9 @@ window.DATA = {
    "id": "224d59aa-cfa4-49e3-9022-2d3aa7fd12ce",
    "name": "ItalianGamingProject",
    "wins": 10,
-   "losses": 6,
-   "last": 1796937800,
-   "rating": 1501.439107054733,
+   "losses": 7,
+   "last": 1797094800,
+   "rating": 1496.404269065932,
    "lineup": [
     "6c22b590-5d92-4e6c-8a50-ac79227a8f6f",
     "482c34ae-c45f-426f-84f9-4fe1741857cc",
@@ -29523,7 +29645,7 @@ window.DATA = {
    "wins": 2,
    "losses": 1,
    "last": 1792696374,
-   "rating": 1220.9316770785933,
+   "rating": 1219.253397748993,
    "lineup": [
     "e601f7d3-1479-4502-ace8-d2b36117272e",
     "e48eee16-f20c-41cc-a509-df8736887d93",
@@ -29658,7 +29780,7 @@ window.DATA = {
    "wins": 1,
    "losses": 1,
    "last": 1792781185,
-   "rating": 1206.6700150379706,
+   "rating": 1204.5721658759699,
    "lineup": [
     "7ee43260-0c4f-4d99-97bb-6a9a1af6c0e4",
     "25a4f13a-d817-4ff6-83f3-825225e65788",
@@ -29702,7 +29824,7 @@ window.DATA = {
    "wins": 5,
    "losses": 1,
    "last": 1797626131,
-   "rating": 1556.0287370632454,
+   "rating": 1556.3119256877505,
    "lineup": [
     "caaa1a11-879a-476c-bedb-c815a227f2d4",
     "982ba232-bf6b-4f99-a09a-35f75c5c98ac",
@@ -29744,10 +29866,10 @@ window.DATA = {
   {
    "id": "02c49338-c314-415a-8a26-ceb976fc3ff5",
    "name": "BLIND OWLS",
-   "wins": 8,
+   "wins": 9,
    "losses": 1,
    "last": 1797626131,
-   "rating": 1558.400892431436,
+   "rating": 1564.8308211253327,
    "lineup": [
     "e92b2162-552e-4133-865c-18fbece2c7d7",
     "97a8cf8c-1510-4849-9d6b-9cac6904b1e0",

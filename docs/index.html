@@ -63,7 +63,7 @@ td,th{padding:8px 5px}}
 <header><h1>Classifica CS2 italiana</h1><p id="sub"></p>
 <nav aria-label="Sezioni"><a href="#squadre">Squadre</a><a href="#giocatori">Giocatori</a><a href="#partite">Partite</a><a href="#tornei">Tornei</a><a href="#regole">Regole</a></nav></header>
 <main id="view" tabindex="-1" style="outline:0"></main>
-<footer>Dati delle partite da FACEIT. Formula del punteggio dai Regional Standings di Valve. Sito non ufficiale, non affiliato a Valve, FACEIT o agli organizzatori dei tornei.</footer>
+<footer>Dati delle partite da FACEIT, tranne quelle in LAN inserite a mano. Formula del punteggio dai Regional Standings di Valve. Sito non ufficiale, non affiliato a Valve, FACEIT o agli organizzatori dei tornei.</footer>
 <script src="data.js"></script>
 <script>
 {
@@ -112,7 +112,7 @@ const ticks = D.divisions.map(d => `<i style="left:${at(d.start)}%"></i>`).join(
 const list = (cls, rows) => rows.length ? `<ol class="list ${cls}">${rows.join('')}</ol>` : '<p class="note">Nessun risultato. Prova un\'altra ricerca o un altro filtro.</p>';
 const teamRow = t => `<li><a href="#team-${t.id}"><span class="pos">${t.pos ?? '–'}</span><span><b>${esc(t.name)}</b><small>${t.lineup.map(id => esc(players.get(id).nick)).join(', ')}<span class="phone"> · ${t.wins}–${t.losses}</span></small></span><span class="track bar">${ticks}<u style="left:${at(t.rating)}%"></u></span><span class="num wl">${t.wins}–${t.losses}</span><span class="pts">${num(t.rating)}</span></a></li>`;
 const playerRow = p => `<li><a href="#player-${p.id}"><span class="pos">${p.pos}</span><span><b>${esc(p.nick)}</b><small>${esc(teams.get(p.team).name)} · ${divName(p.division)}</small></span><span class="num opt">${num(kd(p), 2)}<small>K/D</small></span><span class="num opt">${num(adr(p))}<small>ADR</small></span><span class="num opt">${p.wins}–${p.losses}<small>V–S</small></span><span class="num">${delta(p.rating - p.start)}<small>variazione</small></span><span class="pts">${num(p.rating)}</span></a></li>`;
-const score = m => m.maps.length === 1 ? m.maps[0].slice(1) : [1, 2].map(i => m.maps.filter(x => x[i] > x[3 - i]).length);
+const score = m => m.score ? m.score : m.maps.length === 1 ? m.maps[0].slice(1) : [1, 2].map(i => m.maps.filter(x => x[i] > x[3 - i]).length);
 // mine: which side's point of view to show, for team and player pages
 const matchRow = (m, mine = 0) => {
   const s = [m.sides[mine], m.sides[1 - mine]], sc = score(m), [x, y] = mine ? [sc[1], sc[0]] : sc;
@@ -180,15 +180,16 @@ const details = {
     chart(p);
   },
   match(m) {
+    const names = i => `<h3>${teamLink(m.sides[i].team)}</h3><p class="note">Punteggio della formazione prima della partita ${num(m.sides[i].before)}, variazione ${delta(m.sides[i].change)}</p><p>${m.sides[i].players.map(p => playerLink(p[0])).join(', ')}</p>`;
     const sc = score(m), table = i => { const s = m.sides[i]; return `<h3>${teamLink(s.team)}</h3><p class="note">Punteggio della formazione prima della partita ${num(s.before)}, variazione ${delta(s.change)}</p><div class="scroll"><table><thead><tr><th>Giocatore</th><th>K</th><th>D</th><th>A</th><th>K/D</th><th>ADR</th><th>HS%</th></tr></thead><tbody>${[...s.players].sort((a, b) => b[1] - a[1]).map(([id, k, d, a, hs, dmg, r]) => `<tr><td>${playerLink(id)}</td><td>${k}</td><td>${d}</td><td>${a}</td><td>${num(k / Math.max(1, d), 2)}</td><td>${(dmg / Math.max(1, r)).toFixed(0)}</td><td>${(100 * hs / Math.max(1, k)).toFixed(0)}</td></tr>`).join('')}</tbody></table></div>`; };
-    view.innerHTML = back('partite', 'Partite') + `<h2>${esc(teams.get(m.sides[0].team).name)} ${sc[0]}–${sc[1]} ${esc(teams.get(m.sides[1].team).name)}</h2><p>${clock(m.time)} · <a href="#event-${m.event}">${esc(events.get(m.event).name)}</a> · ${ext('https://www.faceit.com/en/cs2/room/' + m.id, 'Partita su FACEIT')}</p>`
-      + facts([...m.maps.map(x => [mapName(x[0]), `${x[1]}–${x[2]}`]), ['Peso in base alla data', (m.weight * 100).toFixed(0) + '%']]) + table(0) + table(1);
+    view.innerHTML = back('partite', 'Partite') + `<h2>${esc(teams.get(m.sides[0].team).name)} <span style="white-space:nowrap">${sc[0]}–${sc[1]}</span> ${esc(teams.get(m.sides[1].team).name)}</h2><p>${m.score ? long(m.time) : clock(m.time)} · <a href="#event-${m.event}">${esc(events.get(m.event).name)}</a>${m.score ? '' : ' · ' + ext('https://www.faceit.com/en/cs2/room/' + m.id, 'Partita su FACEIT')}</p>`
+      + facts([...m.maps.map(x => [mapName(x[0]), `${x[1]}–${x[2]}`]), ['Peso in base alla data', (m.weight * 100).toFixed(0) + '%']]) + (m.score ? '<p class="note">Partita inserita a mano: mappe e statistiche non disponibili.</p>' + names(0) + names(1) : table(0) + table(1));
   },
   event(e) {
     const rec = new Map();
     for (const m of e.matches) m.sides.forEach((s, i) => { const r = rec.get(s.team) || [0, 0]; r[i]++; rec.set(s.team, r); });
     view.innerHTML = back('tornei', 'Tornei') + `<h2>${esc(e.name)}</h2>` + facts([['Divisione', e.division === '-' ? 'Nessuna' : e.division], ['Partite giocate', e.matches.length], ['Squadre', rec.size]]) + `<p>${span(e)}</p>`
-      + `<h3>Squadre per vittorie</h3><p class="note">Solo le partite giocate su FACEIT: mancano quelle vinte a tavolino, quindi non è la classifica finale ufficiale.</p><div class="scroll"><table><thead><tr><th>Squadra</th><th>Vinte</th><th>Perse</th></tr></thead><tbody>${[...rec].sort((a, b) => b[1][0] - a[1][0] || a[1][1] - b[1][1]).map(([id, r]) => `<tr><td>${teamLink(id)}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div><h3>Partite</h3>` + list('match', e.matches.map(m => matchRow(m)));
+      + `<h3>Squadre per vittorie</h3><p class="note">Solo le partite presenti su questo sito: mancano quelle vinte a tavolino, quindi non è la classifica finale ufficiale.</p><div class="scroll"><table><thead><tr><th>Squadra</th><th>Vinte</th><th>Perse</th></tr></thead><tbody>${[...rec].sort((a, b) => b[1][0] - a[1][0] || a[1][1] - b[1][1]).map(([id, r]) => `<tr><td>${teamLink(id)}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div><h3>Partite</h3>` + list('match', e.matches.map(m => matchRow(m)));
   },
 };
 

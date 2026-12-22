@@ -15,13 +15,16 @@ Needs Node.js 18 or later, and Valve's repository for the rating code:
     FACEIT_API_KEY=... node import-faceit.js    # download matches into data/faceit.json
     node leaderboard.js                         # write leaderboard.md and docs/data.js
 
-Commit and push `docs/data.js` to update the page. To see it first, open `docs/index.html` in a browser.
+Commit and push the changes to update the page. To see it first, open `docs/index.html` in a browser.
 
 The key is a server side key from https://developers.faceit.com. What to import is in `faceit.json`:
 
 - `organizers`: every CS2 championship of an organizer, including future ones
 - `championships`: single championships, by the ID in their link
 - `matches`: single matches, for the ones replayed outside the championship
+
+Matches that are not on FACEIT, such as LANs, go in `manual-matches.json`, with team and player names
+as they are on FACEIT and the winner's score first. They need no maps or statistics.
 
 ## How it works
 

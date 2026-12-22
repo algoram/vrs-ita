@@ -26,6 +26,47 @@ function divisionIndex( match, divisions ) {
     return divisions.findIndex( d => d.events.some( name => match.eventName.startsWith( name ) ) );
 }
 
+// Matches that are not on FACEIT, such as LANs, are written by hand in manual-matches.json with the
+// FACEIT names of teams and players. Turns them into the format of the imported ones.
+function convertManual( manual, imported ) {
+    const teamIds = new Map();
+    const players = new Map();
+    [...imported].sort( (a, b) => a.matchStartTime - b.matchStartTime ).forEach( m => [1, 2].forEach( side => {
+        teamIds.set( m[`team${side}Name`], m[`team${side}Id`] );
+        m[`team${side}Players`].forEach( p => players.set( p.nick, p ) );
+    } ) );
+    const find = ( map, name ) => {
+        if ( !map.has( name ) )
+            throw new Error( `manual-matches.json: "${name}" is not in the FACEIT matches` );
+        return map.get( name );
+    };
+    const slug = text => text.toLowerCase().replace( /[^a-z0-9]+/g, '-' );
+    const lineup = side => side.players.map( nick => {
+        const { playerId, countryIso } = find( players, nick );
+        return { playerId, nick, countryIso };
+    } );
+    return manual.map( m => {
+        const matchStartTime = Date.parse( m.date ) / 1000;
+        if ( Number.isNaN( matchStartTime ) )
+            throw new Error( `manual-matches.json: cannot read the date "${m.date}"` );
+        return {
+            matchId: `manual-${matchStartTime}-${slug( m.winner.team )}`,
+            matchStartTime,
+            team1Id: find( teamIds, m.winner.team ),
+            team2Id: find( teamIds, m.loser.team ),
+            team1Name: m.winner.team,
+            team2Name: m.loser.team,
+            team1Players: lineup( m.winner ),
+            team2Players: lineup( m.loser ),
+            eventId: `manual-${slug( m.event )}`,
+            eventName: m.event,
+            maps: [],
+            score: m.score,
+            winningTeam: 1
+        };
+    } );
+}
+
 // Highest division each player has played in, by player ID. Divisions are listed best first.
 function findDivisions( matches, divisions ) {
     const best = new Map();
@@ -166,6 +207,7 @@ function pageData( { end, rated, players, teams, allTeams }, { divisions, otherS
         const order = m.winningTeam === 1 ? [1, 2] : [2, 1];
         return {
             id: m.matchId, time: m.matchStartTime, event: m.eventId, weight: r.weight,
+            score: m.score,     // only in manual matches, which have no maps and no statistics
             maps: m.maps.map( map => [map.mapName, ...order.map( side => map[`team${side}Score`] )] ),
             sides: order.map( (side, i) => ( {
                 team: [r.winner, r.loser][i].id, before: r.before[i], change: r.change[i],
@@ -186,12 +228,14 @@ function pageData( { end, rated, players, teams, allTeams }, { divisions, otherS
     };
 }
 
-module.exports = { ratePlayers };
+module.exports = { ratePlayers, convertManual };
 
 if ( require.main === module ) {
     const input = path.join( __dirname, 'data', 'faceit.json' );
     const config = JSON.parse( fs.readFileSync( path.join( __dirname, 'settings.json' ) ) );
-    const ranking = ratePlayers( JSON.parse( fs.readFileSync( input ) ).matches, config );
+    const imported = JSON.parse( fs.readFileSync( input ) ).matches;
+    const manual = JSON.parse( fs.readFileSync( path.join( __dirname, 'manual-matches.json' ) ) );
+    const ranking = ratePlayers( [...imported, ...convertManual( manual, imported )], config );
     const text = report( ranking, config );
     fs.writeFileSync( path.join( __dirname, 'leaderboard.md' ), text );
     fs.writeFileSync( path.join( __dirname, 'docs', 'data.js' ),

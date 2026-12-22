@@ -1,0 +1,9 @@
+[
+    {
+        "date": "2026-12-12T18:00:00+01:00",
+        "event": "PERFECT MATCH - LAN TORINO 13 DICEMBRE",
+        "score": [2, 0],
+        "winner": { "team": "BLIND OWLS", "players": ["satybgohard", "rave666", "fGabbo", "Mattex--", "shooterwOw-"] },
+        "loser": { "team": "ItalianGamingProject", "players": ["algoram", "RikyRini", "mxse", "phaanda", "dubbay01"] }
+    }
+]
